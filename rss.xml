@@ -6,14 +6,21 @@
     <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered).</description>
     <language>en-us</language>
     <item>
-      <title>[sig-015] Deezer Public API Shutdown (Jan 2027) — Drop-In MusicBrainz/iTunes Migration Adapter (open | regulatory_deadline)</title>
+      <title>[sig-016] Local AI Hardware (Mac Studio M5 Ultra / Strix Halo) Lease-vs-Buy vs. Cloud API TCO Calculator (open | budget_leak)</title>
+      <link>https://news.ycombinator.com/item?id=51039208</link>
+      <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-016</guid>
+      <description>Power users and founders spending $200-$400+/mo on AI subscriptions and APIs are debating whether leasing local Apple Silicon (Mac Studio M5 Ultra 256GB at $224.16/mo) beats cloud spend, but lack a clean break-even calculator factoring power, depreciation, resale, and concurrent tok/s. | Evidence: hackernews: Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription? (137↑, 130c) | Recommended: 100% client-side Local AI Hardware vs. Cloud API/Subscription TCO &amp; Break-Even Calculator (lease/buy, electricity, resale depreciation, tok/s concurrency presets).</description>
+      <category>ai-infra-economics</category>
+    </item>
+    <item>
+      <title>[sig-015] Deezer Public API Shutdown (Jan 2027) — Drop-In MusicBrainz/iTunes Migration Adapter (shipped | regulatory_deadline)</title>
       <link>https://www.reddit.com/r/programming/comments/1yprnxv/deezer_is_shutting_down_public_api_access_in/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-015</guid>
       <description>Deezer is discontinuing its developer portal and unauthenticated public API in January 2027 with less than two weeks notice, breaking OSS music apps and metadata/preview lookups. | Evidence: reddit: Deezer is shutting down public API access in January 2027 with no formal announcement (368↑, 65c) | Recommended: Drop-in Deezer-to-MusicBrainz/iTunes Search JSON compatibility shim &amp; endpoint migration checker.</description>
       <category>api-migration</category>
     </item>
     <item>
-      <title>[sig-014] Notion 5,000-Block Paywall Escape: Zero-Upload Notion ZIP to Clean Obsidian Vault Migrator (open | paid_proof)</title>
+      <title>[sig-014] Notion 5,000-Block Paywall Escape: Zero-Upload Notion ZIP to Clean Obsidian Vault Migrator (shipped | paid_proof)</title>
       <link>https://www.reddit.com/r/Notion/comments/1y8hl6p/considering_switching_from_notion/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-014</guid>
       <description>Long-time Notion users hit by the 5,000-block limit and $200/yr paywall want to rescue years of notes into Obsidian without wrestling with Notion's UUID-suffixed filenames, broken internal links, and raw CSV databases. | Evidence: reddit: considering switching from notion (5000 blocks limit) (118↑, 67c) | Recommended: 100% client-side browser Notion Export ZIP -&gt; clean Obsidian Vault migrator (strips UUIDs, repairs [[wikilinks]], converts CSV databases to YAML frontmatter).</description>
