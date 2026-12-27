@@ -3,8 +3,15 @@
   <channel>
     <title>Demand Signals Explorer — Live Validated Pain Points (HN, Reddit, X)</title>
     <link>https://themoonlightlabs.github.io/demand-signals-explorer/</link>
-    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered, 18/18 shipped).</description>
+    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered).</description>
     <language>en-us</language>
+    <item>
+      <title>[sig-019] ChatGPT Thinking-Mode Credit Wall &amp; Gemini 3.8 Flash 2x API Hike: Zero-Upload LLM Conversation &amp; Custom-GPT Migrator (open | paid_proof)</title>
+      <link>https://themoonlightlabs.github.io/pulse-sense/</link>
+      <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-019</guid>
+      <description>Paid ChatGPT users hitting Thinking-Mode credit walls (861 upvotes, 329 comments on r/ChatGPT) and developers facing the Jan 1 Gemini 3.8 Flash 2x API price hike want to migrate conversations and Custom GPT instructions to OpenRouter, DeepSeek, or Ollama without uploading private chats. | Evidence: reddit: r/ChatGPT: Thinking-Mode Credit Wall + Gemini 3.8 Flash 2x API Hike Jan 1 (PulseSense ps-007) (861↑, 329c) | Recommended: 100% zero-upload client-side / CLI ChatGPT conversations.json &amp; Custom GPTs -&gt; OpenRouter/DeepSeek/Ollama Markdown + system-prompt migrator.</description>
+      <category>llm-lockin-migration</category>
+    </item>
     <item>
       <title>[sig-018] JetBrains Feb 1, 2027 Price Hike: Zero-Upload JetBrains-to-VSCode/Zed Keymap &amp; Run-Config Migrator (shipped | paid_proof)</title>
       <link>https://themoonlightlabs.github.io/pulse-sense/</link>
