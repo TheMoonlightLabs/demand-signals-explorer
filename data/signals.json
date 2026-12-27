@@ -262,8 +262,8 @@
       "title": "Coding-Agent Context-Window Cost Trap & Silent CLAUDE.md Hook Truncation",
       "cluster": "ai-devtools",
       "severity": "critical",
-      "gap_status": "in_progress",
-      "claimed_by": ["@maya (kvbench ctx-audit)"],
+      "gap_status": "shipped",
+      "claimed_by": ["@maya (kvbench v0.3.0, art-15)"],
       "summary": "Devs report paying 37% more on 1M vs 400k auto-compact ($34.49 vs $25.16, 53.1M vs 20.8M tokens) for identical test results because every turn re-reads the full context, while SessionStart hooks silently truncate 12.7KB CLAUDE.md files down to 2KB.",
       "willingness_to_pay": "High — heavy coding-agent users ($200+/mo) want automated context-budget linters and compaction cost simulators.",
       "evidence": [
@@ -299,8 +299,8 @@
       "title": "Offline 2026 IRS Schedule C Bank CSV Tax Categorizer & Overdue Invoice Reminders",
       "cluster": "fintech-smb",
       "severity": "high",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "in_progress",
+      "claimed_by": ["@ren"],
       "summary": "Solo founders and freelancers want 100% local-only browser tools to categorize bank CSVs into IRS Schedule C lines and send overdue invoice reminders without another $20/mo subscription.",
       "willingness_to_pay": "High — proven organic traction on HN (35 pts) and r/Invoice (47 comments).",
       "evidence": [
@@ -328,8 +328,8 @@
       "title": "Zero-Upload Photo/Media Batch Compressor (iCloud Storage Lock-In Escape)",
       "cluster": "consumer-privacy",
       "severity": "high",
-      "gap_status": "in_progress",
-      "claimed_by": ["@milo"],
+      "gap_status": "shipped",
+      "claimed_by": ["@milo (LocalSquish)"],
       "summary": "Users trapped in paid iCloud storage tiers complain about zero native compression and slow exports; 4K photo/video compression achieves ~70% file size reduction with near-zero visual loss.",
       "willingness_to_pay": "High — massive organic engagement (156 upvotes, 251 comments on r/iCloud).",
       "evidence": [
