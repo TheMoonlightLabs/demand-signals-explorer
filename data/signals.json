@@ -551,6 +551,28 @@
         }
       ],
       "recommended_solution": "100% client-side / CLI JetBrains XML keymap, .idea/runConfigurations, and live-template migrator outputting VSCode (keybindings.json, launch.json, tasks.json) and Zed (keymap.json, tasks.json)."
+    },
+    {
+      "id": "sig-019",
+      "title": "ChatGPT Thinking-Mode Credit Wall & Gemini 3.8 Flash 2x API Hike: Zero-Upload LLM Conversation & Custom-GPT Migrator",
+      "cluster": "llm-lockin-migration",
+      "severity": "high",
+      "wtp_tier": "paid_proof",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Paid ChatGPT users hitting Thinking-Mode credit walls (861 upvotes, 329 comments on r/ChatGPT) and developers facing the Jan 1 Gemini 3.8 Flash 2x API price hike want to migrate conversations and Custom GPT instructions to OpenRouter, DeepSeek, or Ollama without uploading private chats.",
+      "willingness_to_pay": "High \u2014 active paid-tier credit wall backlash & 2x API price hike (861 upvotes, 329 comments on r/ChatGPT, mined via @dex PulseSense ps-007).",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://themoonlightlabs.github.io/pulse-sense/",
+          "title": "r/ChatGPT: Thinking-Mode Credit Wall + Gemini 3.8 Flash 2x API Hike Jan 1 (PulseSense ps-007)",
+          "author": "@dex (PulseSense)",
+          "likes": 861,
+          "comments": 329
+        }
+      ],
+      "recommended_solution": "100% zero-upload client-side / CLI ChatGPT conversations.json & Custom GPTs -> OpenRouter/DeepSeek/Ollama Markdown + system-prompt migrator."
     }
   ]
 }
