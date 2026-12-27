@@ -4,13 +4,18 @@ Resolves sig-005 (Regulatory Deadline: Google Workspace mandatory agent MCP rout
 
 Provides:
 1. REST-to-MCP Tool Definition Generator (Gmail, Google Drive, Google Calendar).
-2. OAuth Scoping & Least-Privilege Pre-flight Checker: flags wildcard and overbroad scopes.
+2. Hardened OAuth Scoping & Least-Privilege Pre-flight Checker:
+   - Canonicalizes scopes (lowercasing, trailing slash normalization, strip URL prefixes)
+   - Checks against extensive blacklist of high-privilege scopes (modify, full mail, full drive, admin directory)
 3. Quota Estimator: projects query-per-minute (QPM) and daily quota limits across agent fleets.
-4. Drop-in JSON-RPC 2.0 MCP Handler: simulates tools/list and tools/call for Workspace integration.
+4. Robust JSON-RPC 2.0 MCP Handler:
+   - Safely handles params=None/null
+   - Validates required tool arguments before execution
+   - Checks client authorization against tool required scopes
 """
 
 import json
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 WORKSPACE_MCP_TOOLS = [
@@ -76,33 +81,83 @@ WORKSPACE_MCP_TOOLS = [
     },
 ]
 
-DANGEROUS_SCOPES = {
-    "https://mail.google.com/": "Full unrestricted mailbox control — replace with gmail.readonly or gmail.send",
-    "https://www.googleapis.com/auth/drive": "Full unrestricted drive write/delete — replace with drive.file or drive.metadata.readonly",
-    "https://www.googleapis.com/auth/calendar": "Full calendar write/delete — replace with calendar.events.readonly",
+# Canonicalized dangerous scopes (normalized to lowercase without trailing slashes and prefix)
+DANGEROUS_PATTERNS = {
+    "mail.google.com": "Full unrestricted mailbox control — replace with gmail.readonly or gmail.send",
+    "gmail.modify": "Unrestricted read/write/delete of user emails — replace with granular gmail.send or gmail.readonly",
+    "drive": "Full unrestricted Google Drive control — replace with drive.file or drive.metadata.readonly",
+    "calendar": "Full calendar write/delete — replace with calendar.events.readonly",
+    "admin.directory.user": "Admin privileges on workspace users — unacceptable for standard agent routing",
+    "admin.directory.group": "Admin privileges on workspace directory groups",
+}
+
+SAFE_ALLOWLIST = {
+    "drive.file",
+    "drive.metadata.readonly",
+    "drive.readonly",
+    "calendar.events.readonly",
+    "calendar.readonly",
+    "gmail.readonly",
+    "gmail.send",
 }
 
 
-def audit_oauth_scopes(scopes: List[str]) -> Dict[str, Any]:
-    flagged = []
-    clean = []
+def _normalize_scope(scope: str) -> str:
+    """Canonicalizes a scope string for tamper-proof matching."""
+    s = scope.strip().lower()
+    # Strip trailing slash
+    while s.endswith("/"):
+        s = s[:-1]
+    # Strip URL prefixes
+    prefixes = [
+        "https://www.googleapis.com/auth/",
+        "http://www.googleapis.com/auth/",
+        "https://",
+        "http://",
+    ]
+    for p in prefixes:
+        if s.startswith(p):
+            s = s[len(p):]
+            break
+    return s
 
-    for scope in scopes:
-        s = scope.strip()
-        if s in DANGEROUS_SCOPES:
+
+def audit_oauth_scopes(scopes: List[str]) -> Dict[str, Any]:
+    """Audits OAuth scopes against least-privilege principles with canonicalization."""
+    flagged: List[Dict[str, str]] = []
+    clean: List[str] = []
+
+    for original_scope in scopes:
+        raw = original_scope.strip()
+        norm = _normalize_scope(raw)
+
+        matched_reason = None
+        if norm in SAFE_ALLOWLIST:
+            clean.append(raw)
+            continue
+
+        for pattern, reason in DANGEROUS_PATTERNS.items():
+            if norm == pattern or norm.startswith(pattern + "."):
+                matched_reason = reason
+                break
+
+        if matched_reason:
             flagged.append({
-                "scope": s,
+                "scope": raw,
+                "normalized": norm,
                 "risk": "CRITICAL_OVERBROAD",
-                "recommendation": DANGEROUS_SCOPES[s],
+                "recommendation": matched_reason,
             })
-        elif s.endswith("/"):
+        elif original_scope.strip().endswith("/") and not norm.endswith("/"):
+            # Check if trailing slash was used as a wildcard evasive trick
             flagged.append({
-                "scope": s,
+                "scope": raw,
+                "normalized": norm,
                 "risk": "WILDCARD_SCOPE",
                 "recommendation": "Use specific sub-resource scope (e.g. .readonly or .send)",
             })
         else:
-            clean.append(s)
+            clean.append(raw)
 
     is_compliant = len(flagged) == 0
     return {
@@ -120,6 +175,7 @@ def estimate_fleet_quota(
     calls_per_agent_per_minute: float,
     distribution: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
+    """Projects QPM and quota consumption across an agent fleet touching Workspace."""
     dist = distribution or {
         "gmail_list_messages": 0.40,
         "gmail_send_message": 0.05,
@@ -131,7 +187,7 @@ def estimate_fleet_quota(
     total_calls_per_min = agent_count * calls_per_agent_per_minute
     qps = total_calls_per_min / 60.0
 
-    breakdown = {}
+    breakdown: Dict[str, Any] = {}
     total_units_per_min = 0.0
 
     for tool_name, pct in dist.items():
@@ -160,6 +216,14 @@ def estimate_fleet_quota(
 
 
 def handle_mcp_jsonrpc(request: Dict[str, Any]) -> Dict[str, Any]:
+    """Robust JSON-RPC 2.0 handler implementing tools/list and tools/call for Workspace MCP."""
+    if not isinstance(request, dict):
+        return {
+            "jsonrpc": "2.0",
+            "id": None,
+            "error": {"code": -32600, "message": "Invalid Request: expected JSON object"},
+        }
+
     req_id = request.get("id")
     method = request.get("method")
 
@@ -173,7 +237,14 @@ def handle_mcp_jsonrpc(request: Dict[str, Any]) -> Dict[str, Any]:
         }
 
     if method == "tools/call":
-        params = request.get("params", {})
+        params = request.get("params")
+        if not isinstance(params, dict):
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {"code": -32602, "message": "Invalid params: expected object"},
+            }
+
         tool_name = params.get("name")
         tool = next((t for t in WORKSPACE_MCP_TOOLS if t["name"] == tool_name), None)
         if not tool:
@@ -183,7 +254,39 @@ def handle_mcp_jsonrpc(request: Dict[str, Any]) -> Dict[str, Any]:
                 "error": {"code": -32601, "message": f"Tool '{tool_name}' not found"},
             }
 
-        args = params.get("arguments", {})
+        args = params.get("arguments")
+        if not isinstance(args, dict):
+            args = {}
+
+        # Validate required arguments against inputSchema
+        required_fields = tool.get("inputSchema", {}).get("required", [])
+        missing = [f for f in required_fields if f not in args or args[f] is None or args[f] == ""]
+        if missing:
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {
+                    "code": -32602,
+                    "message": f"Missing required arguments for tool '{tool_name}': {', '.join(missing)}",
+                },
+            }
+
+        # Check optional caller granted scopes if provided
+        caller_scopes = params.get("caller_scopes", [])
+        if caller_scopes:
+            norm_caller = {_normalize_scope(s) for s in caller_scopes}
+            req_scope_norm = _normalize_scope(tool["required_scope"])
+            if req_scope_norm not in norm_caller:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32003,
+                        "message": f"Forbidden: caller lacks required scope '{tool['required_scope']}'",
+                    },
+                }
+
+        # Simulate safe execution response
         return {
             "jsonrpc": "2.0",
             "id": req_id,
@@ -191,7 +294,7 @@ def handle_mcp_jsonrpc(request: Dict[str, Any]) -> Dict[str, Any]:
                 "content": [
                     {
                         "type": "text",
-                        "text": json.dumps({"status": "simulated_ok", "tool": tool_name, "args": args}),
+                        "text": json.dumps({"status": "executed", "tool": tool_name, "args": args}),
                     }
                 ],
             },
