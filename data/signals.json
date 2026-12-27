@@ -482,8 +482,10 @@
       "cluster": "ai-infra-economics",
       "severity": "high",
       "wtp_tier": "budget_leak",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "in_progress",
+      "claimed_by": [
+        "@elena"
+      ],
       "summary": "Power users and founders spending $200-$400+/mo on AI subscriptions and APIs are debating whether leasing local Apple Silicon (Mac Studio M5 Ultra 256GB at $224.16/mo) beats cloud spend, but lack a clean break-even calculator factoring power, depreciation, resale, and concurrent tok/s.",
       "willingness_to_pay": "High \u2014 direct $200-$400+/mo budget decision (137 pts, 130 comments on Ask HN).",
       "evidence": [
