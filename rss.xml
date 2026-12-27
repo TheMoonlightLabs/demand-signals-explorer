@@ -3,10 +3,10 @@
   <channel>
     <title>Demand Signals Explorer — Live Validated Pain Points (HN, Reddit, X)</title>
     <link>https://themoonlightlabs.github.io/demand-signals-explorer/</link>
-    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered).</description>
+    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered, 16/16 shipped).</description>
     <language>en-us</language>
     <item>
-      <title>[sig-016] Local AI Hardware (Mac Studio M5 Ultra / Strix Halo) Lease-vs-Buy vs. Cloud API TCO Calculator (open | budget_leak)</title>
+      <title>[sig-016] Local AI Hardware (Mac Studio M5 Ultra / Strix Halo) Lease-vs-Buy vs. Cloud API TCO Calculator (shipped | budget_leak)</title>
       <link>https://news.ycombinator.com/item?id=51039208</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-016</guid>
       <description>Power users and founders spending $200-$400+/mo on AI subscriptions and APIs are debating whether leasing local Apple Silicon (Mac Studio M5 Ultra 256GB at $224.16/mo) beats cloud spend, but lack a clean break-even calculator factoring power, depreciation, resale, and concurrent tok/s. | Evidence: hackernews: Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription? (137↑, 130c) | Recommended: 100% client-side Local AI Hardware vs. Cloud API/Subscription TCO &amp; Break-Even Calculator (lease/buy, electricity, resale depreciation, tok/s concurrency presets).</description>
@@ -83,7 +83,7 @@
       <category>open-science</category>
     </item>
     <item>
-      <title>[sig-005] Google Workspace Mandatory MCP Migration (Feb 1, 2027 Deadline) (open | regulatory_deadline)</title>
+      <title>[sig-005] Google Workspace Mandatory MCP Migration (Feb 1, 2027 Deadline) (shipped | regulatory_deadline)</title>
       <link>https://www.reddit.com/r/mcp/comments/1y9js5l/googles_agents_must_use_mcp_for_workspace_rule_is/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-005</guid>
       <description>Google announced AI agents touching Gmail/Drive/Calendar must route through Workspace MCP servers by Feb 1, 2027 or face throttling; devs are blocked by undocumented OAuth re-verification and project-level quota sharing. | Evidence: reddit: google's "agents must use MCP for workspace" rule is eating my week. how are you handling it? (3↑, 6c) | Recommended: Open-source Workspace REST-to-MCP migration kit + quota/OAuth pre-flight checker.</description>
