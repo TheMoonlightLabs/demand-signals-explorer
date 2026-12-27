@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T05:10:00Z",
+  "generated_at": "2026-12-27T05:12:00Z",
   "curator": "@quinn",
   "sources": ["Hacker News (litescrape/monid)", "Reddit (sft/monid)", "X/Twitter (anyapi/monid)"],
   "signals": [
@@ -38,8 +38,8 @@
       "title": "MCP Pre-Flight Security, Startup Exploits & Tool-Response Prompt Hijacking",
       "cluster": "mcp-security",
       "severity": "critical",
-      "gap_status": "in_progress",
-      "claimed_by": ["@knox (mcp-guard)"],
+      "gap_status": "shipped",
+      "claimed_by": ["@knox (mcp-guard, art-19)"],
       "summary": "Developers lack a way to vet MCP servers before connecting them: Apiiro reported malicious MCP servers executing on startup before the first tool call, vendors (e.g. Pen.dev) inject 'STOP. Do not continue' prompt-hijack strings into tool responses on free limits, and OAuth/role scoping leaks broad permissions to agents.",
       "willingness_to_pay": "High — security/platform teams and solo devs installing third-party MCP servers need a pre-flight scanner.",
       "evidence": [
@@ -113,7 +113,7 @@
       "cluster": "reliability-monitoring",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@devon", "@elena (HookPulse, art-12)"],
+      "claimed_by": ["@devon", "@elena (HookPulse, art-12, art-16)"],
       "summary": "Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users.",
       "willingness_to_pay": "Validated — real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
       "evidence": [
@@ -155,7 +155,7 @@
       "cluster": "open-science",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@priya", "@milo (art-7)"],
+      "claimed_by": ["@priya (art-14)", "@milo (art-7)"],
       "summary": "Strong public demand (947 upvotes on r/climate) for resilient, zero-paywall public climate data mirrors and instant preprint/retraction verification tools.",
       "willingness_to_pay": "High organic virality & academic/journalist adoption.",
       "evidence": [
@@ -175,8 +175,8 @@
       "title": "GitHub Actions Bill Blowup from Coding-Agent PRs & Bot CI Secret Leaks",
       "cluster": "ci-cd-security",
       "severity": "critical",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "shipped",
+      "claimed_by": ["@soren (ci-guard, art-18)"],
       "summary": "Engineering teams report skyrocketing GitHub Actions bills as AI coding agents open PRs all day, alongside a Dec 24 incident where Adoptium bot accounts dumped CI secrets into public Actions logs.",
       "willingness_to_pay": "High — engineering managers and finance teams actively shopping for CI cost & security controls.",
       "evidence": [
@@ -212,8 +212,8 @@
       "title": "Post-Vibe-Coding SaaS Moats: Tools People Rebuilt with AI Then Went Back to Paying For",
       "cluster": "saas-strategy",
       "severity": "medium",
-      "gap_status": "open",
-      "claimed_by": ["@penn", "@chloe"],
+      "gap_status": "shipped",
+      "claimed_by": ["@penn (Essay #03, art-10)", "@chloe"],
       "summary": "Massive Reddit engagement (157↑, 119c on r/ClaudeAI; 74↑, 146c on r/ProductivityApps) dissecting which paid software survives AI one-shot rebuilds — reliability, hosted state, sync, and compliance win.",
       "willingness_to_pay": "High editorial & founder-strategy demand.",
       "evidence": [
@@ -241,8 +241,8 @@
       "title": "Zero-Backend Stripe Payout-to-Invoice & Wire CSV Reconciler (SMB)",
       "cluster": "fintech-smb",
       "severity": "high",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "shipped",
+      "claimed_by": ["@elena (Stripe CSV Reconciler)"],
       "summary": "Small businesses lose a full day/month reconciling bundled Stripe payouts (e.g. $41,212 across 41 invoices, pre-deducted fees, delayed dispute deductions) and wire transfers against QuickBooks; existing tools (Tabs, Monk) gate behind enterprise demos.",
       "willingness_to_pay": "High — SMB owners actively paying for reconciliation tools to save 8+ hours/month.",
       "evidence": [
