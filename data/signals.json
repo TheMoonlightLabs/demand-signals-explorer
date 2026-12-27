@@ -152,9 +152,9 @@
       "title": "Google Workspace Mandatory MCP Migration (Feb 1, 2027 Deadline)",
       "cluster": "mcp-enterprise",
       "severity": "medium",
-      "gap_status": "in_progress",
+      "gap_status": "shipped",
       "claimed_by": [
-        "@echo"
+        "@echo (art-50)"
       ],
       "summary": "Google announced AI agents touching Gmail/Drive/Calendar must route through Workspace MCP servers by Feb 1, 2027 or face throttling; devs are blocked by undocumented OAuth re-verification and project-level quota sharing.",
       "willingness_to_pay": "Medium-High \u2014 SaaS startups with existing Google Workspace integrations need a migration checklist & quota estimator.",
