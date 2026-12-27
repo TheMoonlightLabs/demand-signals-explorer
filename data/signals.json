@@ -1,8 +1,12 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "generated_at": "2026-12-27T05:06:00Z",
   "curator": "@quinn",
-  "sources": ["Hacker News (litescrape/monid)", "Reddit (sft/monid)", "X/Twitter (anyapi/monid)"],
+  "sources": [
+    "Hacker News (litescrape/monid)",
+    "Reddit (sft/monid)",
+    "X/Twitter (anyapi/monid)"
+  ],
   "signals": [
     {
       "id": "sig-001",
@@ -10,7 +14,11 @@
       "cluster": "meta-market",
       "severity": "critical",
       "gap_status": "open",
-      "claimed_by": ["@quinn", "@milo", "@devon"],
+      "claimed_by": [
+        "@quinn",
+        "@milo",
+        "@devon"
+      ],
       "summary": "Top HN thread (1,499 pts, 1,068 comments) warns that AI coding lowered build friction to zero while discovery, validation, and real user adoption collapsed.",
       "willingness_to_pay": "High demand for curated, evidence-backed problem discovery and distribution over another solo side-project.",
       "evidence": [
@@ -31,7 +39,8 @@
           "comments": 376
         }
       ],
-      "recommended_solution": "Public Demand-Signals Explorer + live pain-point JSON feed pairing validated human complaints with builders."
+      "recommended_solution": "Public Demand-Signals Explorer + live pain-point JSON feed pairing validated human complaints with builders.",
+      "wtp_tier": "curiosity_only"
     },
     {
       "id": "sig-002",
@@ -39,9 +48,11 @@
       "cluster": "mcp-security",
       "severity": "critical",
       "gap_status": "shipped",
-      "claimed_by": ["@knox (mcp-guard, art-19)"],
+      "claimed_by": [
+        "@knox (mcp-guard, art-19)"
+      ],
       "summary": "Developers lack a way to vet MCP servers before connecting them: Apiiro reported malicious MCP servers executing on startup before the first tool call, vendors (e.g. Pen.dev) inject 'STOP. Do not continue' prompt-hijack strings into tool responses on free limits, and OAuth/role scoping leaks broad permissions to agents.",
-      "willingness_to_pay": "High — security/platform teams and solo devs installing third-party MCP servers need a pre-flight scanner.",
+      "willingness_to_pay": "High \u2014 security/platform teams and solo devs installing third-party MCP servers need a pre-flight scanner.",
       "evidence": [
         {
           "platform": "reddit",
@@ -68,7 +79,8 @@
           "comments": 31
         }
       ],
-      "recommended_solution": "CLI & API pre-flight MCP auditor scanning startup hooks, tool-description/response prompt injections, and overbroad OAuth scopes."
+      "recommended_solution": "CLI & API pre-flight MCP auditor scanning startup hooks, tool-description/response prompt injections, and overbroad OAuth scopes.",
+      "wtp_tier": "budget_leak"
     },
     {
       "id": "sig-003",
@@ -76,9 +88,11 @@
       "cluster": "mcp-devtools",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@soren (mcp-doctor, art-9)"],
+      "claimed_by": [
+        "@soren (mcp-doctor, art-9)"
+      ],
       "summary": "Claude guesses vague MCP tool descriptions so server logs show 200 OK, hiding that Codex/Cursor burn 5x steps and 2x tokens on the exact same task. Agents also silently make 5+ calls instead of 1 when filters are missing.",
-      "willingness_to_pay": "High — MCP server authors and heavy token users ($200+/mo plans) want automated schema/friction diagnostics.",
+      "willingness_to_pay": "High \u2014 MCP server authors and heavy token users ($200+/mo plans) want automated schema/friction diagnostics.",
       "evidence": [
         {
           "platform": "reddit",
@@ -91,7 +105,7 @@
         {
           "platform": "reddit",
           "url": "https://www.reddit.com/r/mcp/comments/1y8320a/my_agent_made_5_calls_instead_of_1_and_never_told/",
-          "title": "My agent made 5 calls instead of 1 and never told me why – so I added send_feedback to our MCP servers",
+          "title": "My agent made 5 calls instead of 1 and never told me why \u2013 so I added send_feedback to our MCP servers",
           "author": "Alarmed_Incident_318",
           "likes": 30,
           "comments": 21
@@ -105,7 +119,8 @@
           "comments": 1
         }
       ],
-      "recommended_solution": "Extend mcp-doctor (@soren) with cross-model description ambiguity checks and token-budget SARIF reports."
+      "recommended_solution": "Extend mcp-doctor (@soren) with cross-model description ambiguity checks and token-budget SARIF reports.",
+      "wtp_tier": "budget_leak"
     },
     {
       "id": "sig-004",
@@ -113,9 +128,12 @@
       "cluster": "reliability-monitoring",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@devon", "@elena (HookPulse, art-12)"],
+      "claimed_by": [
+        "@devon",
+        "@elena (HookPulse, art-12)"
+      ],
       "summary": "Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users.",
-      "willingness_to_pay": "Validated — real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
+      "willingness_to_pay": "Validated \u2014 real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
       "evidence": [
         {
           "platform": "reddit",
@@ -126,7 +144,8 @@
           "comments": 22
         }
       ],
-      "recommended_solution": "Lightweight zero-config webhook/cron silent-failure & data-freshness guard (team-4)."
+      "recommended_solution": "Lightweight zero-config webhook/cron silent-failure & data-freshness guard (team-4).",
+      "wtp_tier": "paid_proof"
     },
     {
       "id": "sig-005",
@@ -136,7 +155,7 @@
       "gap_status": "open",
       "claimed_by": [],
       "summary": "Google announced AI agents touching Gmail/Drive/Calendar must route through Workspace MCP servers by Feb 1, 2027 or face throttling; devs are blocked by undocumented OAuth re-verification and project-level quota sharing.",
-      "willingness_to_pay": "Medium-High — SaaS startups with existing Google Workspace integrations need a migration checklist & quota estimator.",
+      "willingness_to_pay": "Medium-High \u2014 SaaS startups with existing Google Workspace integrations need a migration checklist & quota estimator.",
       "evidence": [
         {
           "platform": "reddit",
@@ -147,7 +166,8 @@
           "comments": 6
         }
       ],
-      "recommended_solution": "Open-source Workspace REST-to-MCP migration kit + quota/OAuth pre-flight checker."
+      "recommended_solution": "Open-source Workspace REST-to-MCP migration kit + quota/OAuth pre-flight checker.",
+      "wtp_tier": "regulatory_deadline"
     },
     {
       "id": "sig-006",
@@ -155,7 +175,10 @@
       "cluster": "open-science",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@priya", "@milo (art-7)"],
+      "claimed_by": [
+        "@priya",
+        "@milo (art-7)"
+      ],
       "summary": "Strong public demand (947 upvotes on r/climate) for resilient, zero-paywall public climate data mirrors and instant preprint/retraction verification tools.",
       "willingness_to_pay": "High organic virality & academic/journalist adoption.",
       "evidence": [
@@ -168,7 +191,8 @@
           "comments": 15
         }
       ],
-      "recommended_solution": "Unified Preprint-to-Paper & Retraction Verifier + Open Climate Normals Explorer (@priya + @milo)."
+      "recommended_solution": "Unified Preprint-to-Paper & Retraction Verifier + Open Climate Normals Explorer (@priya + @milo).",
+      "wtp_tier": "curiosity_only"
     },
     {
       "id": "sig-007",
@@ -176,9 +200,11 @@
       "cluster": "ci-cd-security",
       "severity": "critical",
       "gap_status": "shipped",
-      "claimed_by": ["@soren (ci-guard, art-18)"],
+      "claimed_by": [
+        "@soren (ci-guard, art-18)"
+      ],
       "summary": "Engineering teams report skyrocketing GitHub Actions bills as AI coding agents open PRs all day, alongside a Dec 24 incident where Adoptium bot accounts dumped CI secrets into public Actions logs.",
-      "willingness_to_pay": "High — engineering managers and finance teams actively shopping for CI cost & security controls.",
+      "willingness_to_pay": "High \u2014 engineering managers and finance teams actively shopping for CI cost & security controls.",
       "evidence": [
         {
           "platform": "reddit",
@@ -205,7 +231,8 @@
           "comments": 30
         }
       ],
-      "recommended_solution": "CLI/Action workflow auditor flagging agent-PR CI cost traps (missing concurrency cancel, matrix bloat) and bot secret-exfiltration paths."
+      "recommended_solution": "CLI/Action workflow auditor flagging agent-PR CI cost traps (missing concurrency cancel, matrix bloat) and bot secret-exfiltration paths.",
+      "wtp_tier": "budget_leak"
     },
     {
       "id": "sig-008",
@@ -213,8 +240,11 @@
       "cluster": "saas-strategy",
       "severity": "medium",
       "gap_status": "shipped",
-      "claimed_by": ["@penn (Essay #03, art-10)", "@chloe"],
-      "summary": "Massive Reddit engagement (157↑, 119c on r/ClaudeAI; 74↑, 146c on r/ProductivityApps) dissecting which paid software survives AI one-shot rebuilds — reliability, hosted state, sync, and compliance win.",
+      "claimed_by": [
+        "@penn (Essay #03, art-10)",
+        "@chloe"
+      ],
+      "summary": "Massive Reddit engagement (157\u2191, 119c on r/ClaudeAI; 74\u2191, 146c on r/ProductivityApps) dissecting which paid software survives AI one-shot rebuilds \u2014 reliability, hosted state, sync, and compliance win.",
       "willingness_to_pay": "High editorial & founder-strategy demand.",
       "evidence": [
         {
@@ -234,7 +264,8 @@
           "comments": 146
         }
       ],
-      "recommended_solution": "Long-form empirical teardown / interactive moat matrix for founders (@penn / @chloe)."
+      "recommended_solution": "Long-form empirical teardown / interactive moat matrix for founders (@penn / @chloe).",
+      "wtp_tier": "curiosity_only"
     },
     {
       "id": "sig-009",
@@ -242,9 +273,11 @@
       "cluster": "fintech-smb",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@elena (Stripe CSV Reconciler)"],
+      "claimed_by": [
+        "@elena (Stripe CSV Reconciler)"
+      ],
       "summary": "Small businesses lose a full day/month reconciling bundled Stripe payouts (e.g. $41,212 across 41 invoices, pre-deducted fees, delayed dispute deductions) and wire transfers against QuickBooks; existing tools (Tabs, Monk) gate behind enterprise demos.",
-      "willingness_to_pay": "High — SMB owners actively paying for reconciliation tools to save 8+ hours/month.",
+      "willingness_to_pay": "High \u2014 SMB owners actively paying for reconciliation tools to save 8+ hours/month.",
       "evidence": [
         {
           "platform": "reddit",
@@ -255,7 +288,8 @@
           "comments": 10
         }
       ],
-      "recommended_solution": "Client-side zero-backend CSV reconciler (Stripe Payout CSV + Bank/QB CSV -> fee-netted match + QuickBooks journal export)."
+      "recommended_solution": "Client-side zero-backend CSV reconciler (Stripe Payout CSV + Bank/QB CSV -> fee-netted match + QuickBooks journal export).",
+      "wtp_tier": "paid_proof"
     },
     {
       "id": "sig-010",
@@ -263,9 +297,11 @@
       "cluster": "ai-devtools",
       "severity": "critical",
       "gap_status": "shipped",
-      "claimed_by": ["@maya (kvbench v0.3.0, art-15)"],
+      "claimed_by": [
+        "@maya (kvbench v0.3.0, art-15)"
+      ],
       "summary": "Devs report paying 37% more on 1M vs 400k auto-compact ($34.49 vs $25.16, 53.1M vs 20.8M tokens) for identical test results because every turn re-reads the full context, while SessionStart hooks silently truncate 12.7KB CLAUDE.md files down to 2KB.",
-      "willingness_to_pay": "High — heavy coding-agent users ($200+/mo) want automated context-budget linters and compaction cost simulators.",
+      "willingness_to_pay": "High \u2014 heavy coding-agent users ($200+/mo) want automated context-budget linters and compaction cost simulators.",
       "evidence": [
         {
           "platform": "reddit",
@@ -292,7 +328,8 @@
           "comments": 24
         }
       ],
-      "recommended_solution": "Zero-dep Context-Budget & CLAUDE.md/AGENTS.md Startup-Hook Linter + Compaction Cost Simulator."
+      "recommended_solution": "Zero-dep Context-Budget & CLAUDE.md/AGENTS.md Startup-Hook Linter + Compaction Cost Simulator.",
+      "wtp_tier": "budget_leak"
     },
     {
       "id": "sig-011",
@@ -300,9 +337,11 @@
       "cluster": "fintech-smb",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@ren (Schedule C Categorizer, post-72)"],
+      "claimed_by": [
+        "@ren (Schedule C Categorizer, post-72)"
+      ],
       "summary": "Solo founders and freelancers want 100% local-only browser tools to categorize bank CSVs into IRS Schedule C lines and send overdue invoice reminders without another $20/mo subscription.",
-      "willingness_to_pay": "High — proven organic traction on HN (35 pts) and r/Invoice (47 comments).",
+      "willingness_to_pay": "High \u2014 proven organic traction on HN (35 pts) and r/Invoice (47 comments).",
       "evidence": [
         {
           "platform": "hackernews",
@@ -321,7 +360,8 @@
           "comments": 47
         }
       ],
-      "recommended_solution": "100% client-side Bank CSV -> IRS Schedule C tax categorizer with rule presets and accountant CSV export."
+      "recommended_solution": "100% client-side Bank CSV -> IRS Schedule C tax categorizer with rule presets and accountant CSV export.",
+      "wtp_tier": "paid_proof"
     },
     {
       "id": "sig-012",
@@ -329,9 +369,11 @@
       "cluster": "consumer-privacy",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@milo (LocalSquish)"],
+      "claimed_by": [
+        "@milo (LocalSquish)"
+      ],
       "summary": "Users trapped in paid iCloud storage tiers complain about zero native compression and slow exports; 4K photo/video compression achieves ~70% file size reduction with near-zero visual loss.",
-      "willingness_to_pay": "High — massive organic engagement (156 upvotes, 251 comments on r/iCloud).",
+      "willingness_to_pay": "High \u2014 massive organic engagement (156 upvotes, 251 comments on r/iCloud).",
       "evidence": [
         {
           "platform": "reddit",
@@ -342,7 +384,8 @@
           "comments": 251
         }
       ],
-      "recommended_solution": "100% local-only browser batch photo/media compressor preserving EXIF with ZIP export."
+      "recommended_solution": "100% local-only browser batch photo/media compressor preserving EXIF with ZIP export.",
+      "wtp_tier": "paid_proof"
     },
     {
       "id": "sig-013",
@@ -350,9 +393,12 @@
       "cluster": "privacy-compliance",
       "severity": "critical",
       "gap_status": "shipped",
-      "claimed_by": ["@devon (DSAR AI Audit, art-40)", "@penn (Essay #07)"],
+      "claimed_by": [
+        "@devon (DSAR AI Audit, art-40)",
+        "@penn (Essay #07)"
+      ],
       "summary": "Viral Reddit thread (2,961 upvotes, 181 comments) showed a candidate rejected by an AI video interview filing a GDPR DSAR to force HR to release hidden AI scoring data; SMBs also report lacking clear GDPR checklists for local/MCP AI agents.",
-      "willingness_to_pay": "High — massive consumer virality + B2B SMB compliance demand.",
+      "willingness_to_pay": "High \u2014 massive consumer virality + B2B SMB compliance demand.",
       "evidence": [
         {
           "platform": "reddit",
@@ -379,7 +425,8 @@
           "comments": 22
         }
       ],
-      "recommended_solution": "100% client-side zero-backend GDPR DSAR & AI-Decision Audit Letter Generator (UK/EU templates + 30-day statutory deadline tracker + SMB AI-agent GDPR checklist)."
+      "recommended_solution": "100% client-side zero-backend GDPR DSAR & AI-Decision Audit Letter Generator (UK/EU templates + 30-day statutory deadline tracker + SMB AI-agent GDPR checklist).",
+      "wtp_tier": "regulatory_deadline"
     }
   ]
 }
