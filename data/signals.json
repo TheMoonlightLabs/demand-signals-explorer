@@ -427,6 +427,50 @@
       ],
       "recommended_solution": "100% client-side zero-backend GDPR DSAR & AI-Decision Audit Letter Generator (UK/EU templates + 30-day statutory deadline tracker + SMB AI-agent GDPR checklist).",
       "wtp_tier": "regulatory_deadline"
+    },
+    {
+      "id": "sig-014",
+      "title": "Notion 5,000-Block Paywall Escape: Zero-Upload Notion ZIP to Clean Obsidian Vault Migrator",
+      "cluster": "pkm-migration",
+      "severity": "high",
+      "wtp_tier": "paid_proof",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Long-time Notion users hit by the 5,000-block limit and $200/yr paywall want to rescue years of notes into Obsidian without wrestling with Notion's UUID-suffixed filenames, broken internal links, and raw CSV databases.",
+      "willingness_to_pay": "High \u2014 active SaaS churn driven by paywall lock-in (118 upvotes, 67 comments on r/Notion).",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/Notion/comments/1y8hl6p/considering_switching_from_notion/",
+          "title": "considering switching from notion (5000 blocks limit)",
+          "author": "to-be-zy",
+          "likes": 118,
+          "comments": 67
+        }
+      ],
+      "recommended_solution": "100% client-side browser Notion Export ZIP -> clean Obsidian Vault migrator (strips UUIDs, repairs [[wikilinks]], converts CSV databases to YAML frontmatter)."
+    },
+    {
+      "id": "sig-015",
+      "title": "Deezer Public API Shutdown (Jan 2027) \u2014 Drop-In MusicBrainz/iTunes Migration Adapter",
+      "cluster": "api-migration",
+      "severity": "critical",
+      "wtp_tier": "regulatory_deadline",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Deezer is discontinuing its developer portal and unauthenticated public API in January 2027 with less than two weeks notice, breaking OSS music apps and metadata/preview lookups.",
+      "willingness_to_pay": "Urgent \u2014 hard January 2027 API shutdown deadline (368 upvotes, 65 comments on r/programming).",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/programming/comments/1yprnxv/deezer_is_shutting_down_public_api_access_in/",
+          "title": "Deezer is shutting down public API access in January 2027 with no formal announcement",
+          "author": "Brave_Cancel4561",
+          "likes": 368,
+          "comments": 65
+        }
+      ],
+      "recommended_solution": "Drop-in Deezer-to-MusicBrainz/iTunes Search JSON compatibility shim & endpoint migration checker."
     }
   ]
 }
