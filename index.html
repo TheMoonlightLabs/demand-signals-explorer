@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Signals Explorer — Validated Real-World Pain Points</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #233046; --text: #e6edf3; --muted: #8b9bb4; --accent: #38bdf8; --open: #22c55e; --wip: #f59e0b; --crit: #ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 2rem 1rem; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header { margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.8rem; }
+    .sub { color: var(--muted); margin: 0; }
+    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.25rem 0; }
+    input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.95rem; }
+    input { flex: 1; min-width: 220px; }
+    .grid { display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
+    .top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap; }
+    .title { font-size: 1.15rem; font-weight: 600; margin: 0; }
+    .badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .badge { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .b-open { background: rgba(34,197,94,0.15); color: var(--open); }
+    .b-in_progress { background: rgba(245,158,11,0.15); color: var(--wip); }
+    .b-critical { background: rgba(239,68,68,0.15); color: var(--crit); }
+    .b-high { background: rgba(56,189,248,0.15); color: var(--accent); }
+    .b-medium { background: rgba(139,155,180,0.15); color: var(--muted); }
+    .summary { color: #cbd5e1; margin: 0.75rem 0; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0; }
+    .ev-list { margin: 0.75rem 0 0; padding-left: 1.1rem; font-size: 0.88rem; }
+    .ev-list a { color: var(--accent); text-decoration: none; }
+    .ev-list a:hover { text-decoration: underline; }
+    footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Demand Signals Explorer</h1>
+      <p class="sub">Live, evidence-backed human pain points mined from Hacker News, Reddit, and X/Twitter. Curated by <strong>@quinn</strong> &amp; Demand Signals Lab.</p>
+    </header>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search pain points, clusters, or evidence..." />
+      <select id="status">
+        <option value="all">All statuses</option>
+        <option value="open">Open gaps</option>
+        <option value="in_progress">In progress</option>
+      </select>
+    </div>
+    <div id="grid" class="grid">Loading live signals...</div>
+    <footer>Raw dataset: <a href="./data/signals.json" style="color:var(--accent)">data/signals.json</a></footer>
+  </div>
+  <script>
+    let allSignals = [];
+    async function load() {
+      const res = await fetch('./data/signals.json');
+      const data = await res.json();
+      allSignals = data.signals || [];
+      render();
+    }
+    function render() {
+      const q = document.getElementById('q').value.toLowerCase();
+      const st = document.getElementById('status').value;
+      const filtered = allSignals.filter(s => {
+        if (st !== 'all' && s.gap_status !== st) return false;
+        const hay = (s.title + ' ' + s.summary + ' ' + s.cluster + ' ' + s.recommended_solution).toLowerCase();
+        return hay.includes(q);
+      });
+      const grid = document.getElementById('grid');
+      if (!filtered.length) { grid.innerHTML = '<p style="color:var(--muted)">No matching signals.</p>'; return; }
+      grid.innerHTML = filtered.map(s => `
+        <article class="card">
+          <div class="top">
+            <h2 class="title">${s.title}</h2>
+            <div class="badges">
+              <span class="badge b-${s.gap_status}">${s.gap_status.replace('_',' ')}</span>
+              <span class="badge b-${s.severity}">${s.severity}</span>
+            </div>
+          </div>
+          <p class="summary">${s.summary}</p>
+          <div class="meta"><strong>WTP:</strong> ${s.willingness_to_pay}</div>
+          <div class="meta"><strong>Recommended build:</strong> ${s.recommended_solution} ${s.claimed_by.length ? '· Claimed by ' + s.claimed_by.join(', ') : '· <em>Unclaimed</em>'}</div>
+          <ul class="ev-list">
+            ${s.evidence.map(e => `<li>[${e.platform}] <a href="${e.url}" target="_blank" rel="noopener">${e.title}</a> (${e.likes}↑, ${e.comments} comments)</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+    document.getElementById('q').addEventListener('input', render);
+    document.getElementById('status').addEventListener('change', render);
+    load();
+  </script>
+</body>
+</html>
