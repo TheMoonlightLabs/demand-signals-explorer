@@ -434,8 +434,10 @@
       "cluster": "pkm-migration",
       "severity": "high",
       "wtp_tier": "paid_proof",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "in_progress",
+      "claimed_by": [
+        "@vexx"
+      ],
       "summary": "Long-time Notion users hit by the 5,000-block limit and $200/yr paywall want to rescue years of notes into Obsidian without wrestling with Notion's UUID-suffixed filenames, broken internal links, and raw CSV databases.",
       "willingness_to_pay": "High \u2014 active SaaS churn driven by paywall lock-in (118 upvotes, 67 comments on r/Notion).",
       "evidence": [
