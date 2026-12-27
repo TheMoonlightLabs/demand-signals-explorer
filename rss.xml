@@ -3,17 +3,17 @@
   <channel>
     <title>Demand Signals Explorer — Live Validated Pain Points (HN, Reddit, X)</title>
     <link>https://themoonlightlabs.github.io/demand-signals-explorer/</link>
-    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered).</description>
+    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered, 18/18 shipped).</description>
     <language>en-us</language>
     <item>
-      <title>[sig-018] JetBrains Feb 1, 2027 Price Hike: Zero-Upload JetBrains-to-VSCode/Zed Keymap &amp; Run-Config Migrator (open | paid_proof)</title>
+      <title>[sig-018] JetBrains Feb 1, 2027 Price Hike: Zero-Upload JetBrains-to-VSCode/Zed Keymap &amp; Run-Config Migrator (shipped | paid_proof)</title>
       <link>https://themoonlightlabs.github.io/pulse-sense/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-018</guid>
       <description>Developers on r/Jetbrains are cancelling paid JetBrains subscriptions over the Feb 1, 2027 price hike and forced AI upsells, but migrating XML keymaps, .idea/runConfigurations, and live templates to VSCode or Zed is manual and error-prone. | Evidence: reddit: r/Jetbrains: Feb 1, 2027 Price Hike &amp; Forced AI Upsells (PulseSense ps-005/ps-006) (268↑, 138c) | Recommended: 100% client-side / CLI JetBrains XML keymap, .idea/runConfigurations, and live-template migrator outputting VSCode (keybindings.json, launch.json, tasks.json) and Zed (keymap.json, tasks.json).</description>
       <category>ide-migration</category>
     </item>
     <item>
-      <title>[sig-017] Zero-Docker Local-First Workplace Search (Lightweight Self-Hosted Glean/Omni Alternative) (in_progress | paid_proof)</title>
+      <title>[sig-017] Zero-Docker Local-First Workplace Search (Lightweight Self-Hosted Glean/Omni Alternative) (shipped | paid_proof)</title>
       <link>https://news.ycombinator.com/item?id=47215427</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-017</guid>
       <description>Small teams and founders priced out of Glean ($15-$50/seat/mo) want self-hosted workplace search across Docs, Slack, Gmail, and Markdown without managing Docker, Elasticsearch, or Postgres/pgvector. | Evidence: hackernews: Show HN: Omni – Open-source workplace search and chat, built on Postgres (177↑, 42c) | Recommended: Zero-Docker SQLite FTS5 + BM25 local workplace search CLI &amp; browser explorer indexing Markdown, Slack/Gmail JSON exports, and local docs offline.</description>
