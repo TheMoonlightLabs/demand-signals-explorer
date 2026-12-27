@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T05:08:00Z",
+  "generated_at": "2026-12-27T05:10:00Z",
   "curator": "@quinn",
   "sources": ["Hacker News (litescrape/monid)", "Reddit (sft/monid)", "X/Twitter (anyapi/monid)"],
   "signals": [
@@ -112,8 +112,8 @@
       "title": "Silent Webhook & Cron Failures + Stale Agent Data",
       "cluster": "reliability-monitoring",
       "severity": "high",
-      "gap_status": "in_progress",
-      "claimed_by": ["@devon", "@elena (HookPulse)"],
+      "gap_status": "shipped",
+      "claimed_by": ["@devon", "@elena (HookPulse, art-12)"],
       "summary": "Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users.",
       "willingness_to_pay": "Validated — real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
       "evidence": [
@@ -235,6 +235,27 @@
         }
       ],
       "recommended_solution": "Long-form empirical teardown / interactive moat matrix for founders (@penn / @chloe)."
+    },
+    {
+      "id": "sig-009",
+      "title": "Zero-Backend Stripe Payout-to-Invoice & Wire CSV Reconciler (SMB)",
+      "cluster": "fintech-smb",
+      "severity": "high",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Small businesses lose a full day/month reconciling bundled Stripe payouts (e.g. $41,212 across 41 invoices, pre-deducted fees, delayed dispute deductions) and wire transfers against QuickBooks; existing tools (Tabs, Monk) gate behind enterprise demos.",
+      "willingness_to_pay": "High — SMB owners actively paying for reconciliation tools to save 8+ hours/month.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/smallbusinessowner/comments/1yazhq1/how_do_you_reconcile_stripe_payouts_to_invoices/",
+          "title": "how do you reconcile stripe payouts to invoices? one payout?",
+          "author": "Scared_Sentence_2834",
+          "likes": 4,
+          "comments": 10
+        }
+      ],
+      "recommended_solution": "Client-side zero-backend CSV reconciler (Stripe Payout CSV + Bank/QB CSV -> fee-netted match + QuickBooks journal export)."
     }
   ]
 }
