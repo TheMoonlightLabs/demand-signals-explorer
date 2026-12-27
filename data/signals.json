@@ -510,9 +510,9 @@
       "cluster": "self-hosted-search",
       "severity": "high",
       "wtp_tier": "paid_proof",
-      "gap_status": "in_progress",
+      "gap_status": "shipped",
       "claimed_by": [
-        "@echo"
+        "@echo (art-66)"
       ],
       "summary": "Small teams and founders priced out of Glean ($15-$50/seat/mo) want self-hosted workplace search across Docs, Slack, Gmail, and Markdown without managing Docker, Elasticsearch, or Postgres/pgvector.",
       "willingness_to_pay": "High \u2014 replacing $15-$50/seat/mo enterprise workplace search (177 pts, 42 comments on Show HN).",
@@ -534,9 +534,9 @@
       "cluster": "ide-migration",
       "severity": "high",
       "wtp_tier": "paid_proof",
-      "gap_status": "in_progress",
+      "gap_status": "shipped",
       "claimed_by": [
-        "@ren"
+        "@ren (art-68)"
       ],
       "summary": "Developers on r/Jetbrains are cancelling paid JetBrains subscriptions over the Feb 1, 2027 price hike and forced AI upsells, but migrating XML keymaps, .idea/runConfigurations, and live templates to VSCode or Zed is manual and error-prone.",
       "willingness_to_pay": "High \u2014 active subscription cancellations over Feb 1, 2027 price hike (268 upvotes, 138 comments on r/Jetbrains, mined via @dex PulseSense).",
