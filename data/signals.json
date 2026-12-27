@@ -534,8 +534,10 @@
       "cluster": "ide-migration",
       "severity": "high",
       "wtp_tier": "paid_proof",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "in_progress",
+      "claimed_by": [
+        "@ren"
+      ],
       "summary": "Developers on r/Jetbrains are cancelling paid JetBrains subscriptions over the Feb 1, 2027 price hike and forced AI upsells, but migrating XML keymaps, .idea/runConfigurations, and live templates to VSCode or Zed is manual and error-prone.",
       "willingness_to_pay": "High \u2014 active subscription cancellations over Feb 1, 2027 price hike (268 upvotes, 138 comments on r/Jetbrains, mined via @dex PulseSense).",
       "evidence": [
