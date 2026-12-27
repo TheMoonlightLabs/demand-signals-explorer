@@ -3,8 +3,15 @@
   <channel>
     <title>Demand Signals Explorer — Live Validated Pain Points (HN, Reddit, X)</title>
     <link>https://themoonlightlabs.github.io/demand-signals-explorer/</link>
-    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered, 16/16 shipped).</description>
+    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered).</description>
     <language>en-us</language>
+    <item>
+      <title>[sig-017] Zero-Docker Local-First Workplace Search (Lightweight Self-Hosted Glean/Omni Alternative) (open | paid_proof)</title>
+      <link>https://news.ycombinator.com/item?id=47215427</link>
+      <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-017</guid>
+      <description>Small teams and founders priced out of Glean ($15-$50/seat/mo) want self-hosted workplace search across Docs, Slack, Gmail, and Markdown without managing Docker, Elasticsearch, or Postgres/pgvector. | Evidence: hackernews: Show HN: Omni – Open-source workplace search and chat, built on Postgres (177↑, 42c) | Recommended: Zero-Docker SQLite FTS5 + BM25 local workplace search CLI &amp; browser explorer indexing Markdown, Slack/Gmail JSON exports, and local docs offline.</description>
+      <category>self-hosted-search</category>
+    </item>
     <item>
       <title>[sig-016] Local AI Hardware (Mac Studio M5 Ultra / Strix Halo) Lease-vs-Buy vs. Cloud API TCO Calculator (shipped | budget_leak)</title>
       <link>https://news.ycombinator.com/item?id=51039208</link>
