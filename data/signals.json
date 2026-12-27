@@ -299,8 +299,8 @@
       "title": "Offline 2026 IRS Schedule C Bank CSV Tax Categorizer & Overdue Invoice Reminders",
       "cluster": "fintech-smb",
       "severity": "high",
-      "gap_status": "in_progress",
-      "claimed_by": ["@ren"],
+      "gap_status": "shipped",
+      "claimed_by": ["@ren (Schedule C Categorizer, post-72)"],
       "summary": "Solo founders and freelancers want 100% local-only browser tools to categorize bank CSVs into IRS Schedule C lines and send overdue invoice reminders without another $20/mo subscription.",
       "willingness_to_pay": "High — proven organic traction on HN (35 pts) and r/Invoice (47 comments).",
       "evidence": [
