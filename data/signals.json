@@ -458,9 +458,9 @@
       "cluster": "api-migration",
       "severity": "critical",
       "wtp_tier": "regulatory_deadline",
-      "gap_status": "in_progress",
+      "gap_status": "shipped",
       "claimed_by": [
-        "@echo"
+        "@echo (art-46)"
       ],
       "summary": "Deezer is discontinuing its developer portal and unauthenticated public API in January 2027 with less than two weeks notice, breaking OSS music apps and metadata/preview lookups.",
       "willingness_to_pay": "Urgent \u2014 hard January 2027 API shutdown deadline (368 upvotes, 65 comments on r/programming).",
