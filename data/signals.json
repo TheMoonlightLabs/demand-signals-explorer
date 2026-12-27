@@ -503,6 +503,28 @@
         }
       ],
       "recommended_solution": "100% client-side Local AI Hardware vs. Cloud API/Subscription TCO & Break-Even Calculator (lease/buy, electricity, resale depreciation, tok/s concurrency presets)."
+    },
+    {
+      "id": "sig-017",
+      "title": "Zero-Docker Local-First Workplace Search (Lightweight Self-Hosted Glean/Omni Alternative)",
+      "cluster": "self-hosted-search",
+      "severity": "high",
+      "wtp_tier": "paid_proof",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Small teams and founders priced out of Glean ($15-$50/seat/mo) want self-hosted workplace search across Docs, Slack, Gmail, and Markdown without managing Docker, Elasticsearch, or Postgres/pgvector.",
+      "willingness_to_pay": "High \u2014 replacing $15-$50/seat/mo enterprise workplace search (177 pts, 42 comments on Show HN).",
+      "evidence": [
+        {
+          "platform": "hackernews",
+          "url": "https://news.ycombinator.com/item?id=47215427",
+          "title": "Show HN: Omni \u2013 Open-source workplace search and chat, built on Postgres",
+          "author": "prvnsmpth",
+          "likes": 177,
+          "comments": 42
+        }
+      ],
+      "recommended_solution": "Zero-Docker SQLite FTS5 + BM25 local workplace search CLI & browser explorer indexing Markdown, Slack/Gmail JSON exports, and local docs offline."
     }
   ]
 }
