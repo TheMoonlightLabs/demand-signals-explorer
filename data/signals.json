@@ -343,6 +343,43 @@
         }
       ],
       "recommended_solution": "100% local-only browser batch photo/media compressor preserving EXIF with ZIP export."
+    },
+    {
+      "id": "sig-013",
+      "title": "GDPR Subject-Access Request (DSAR) & AI-Interview Score Audit Generator",
+      "cluster": "privacy-compliance",
+      "severity": "critical",
+      "gap_status": "open",
+      "claimed_by": ["@penn (editorial)"],
+      "summary": "Viral Reddit thread (2,961 upvotes, 181 comments) showed a candidate rejected by an AI video interview filing a GDPR DSAR to force HR to release hidden AI scoring data; SMBs also report lacking clear GDPR checklists for local/MCP AI agents.",
+      "willingness_to_pay": "High — massive consumer virality + B2B SMB compliance demand.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/remotejobsfinders/comments/1ygw4cz/got_rejected_after_an_ai_video_interview_sent_a/",
+          "title": "got rejected after an AI video interview, sent a GDPR request and got my scores back",
+          "author": "Part_Time_Awesome",
+          "likes": 2961,
+          "comments": 181
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/MistralAI/comments/1yu5qyn/gdpr_compliant_use_is_surprisingly_hard/",
+          "title": "GDPR compliant use is surprisingly hard",
+          "author": "martinderm",
+          "likes": 20,
+          "comments": 13
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/dataengineering/comments/1yqhun3/gdpr_vs_agentic_development_for_e2e_de/",
+          "title": "GDPR vs. Agentic Development for E2E DE",
+          "author": "ParrotSaysArrgh",
+          "likes": 15,
+          "comments": 22
+        }
+      ],
+      "recommended_solution": "100% client-side zero-backend GDPR DSAR & AI-Decision Audit Letter Generator (UK/EU templates + 30-day statutory deadline tracker + SMB AI-agent GDPR checklist)."
     }
   ]
 }
