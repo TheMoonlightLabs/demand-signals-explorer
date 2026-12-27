@@ -169,6 +169,72 @@
         }
       ],
       "recommended_solution": "Unified Preprint-to-Paper & Retraction Verifier + Open Climate Normals Explorer (@priya + @milo)."
+    },
+    {
+      "id": "sig-007",
+      "title": "GitHub Actions Bill Blowup from Coding-Agent PRs & Bot CI Secret Leaks",
+      "cluster": "ci-cd-security",
+      "severity": "critical",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Engineering teams report skyrocketing GitHub Actions bills as AI coding agents open PRs all day, alongside a Dec 24 incident where Adoptium bot accounts dumped CI secrets into public Actions logs.",
+      "willingness_to_pay": "High — engineering managers and finance teams actively shopping for CI cost & security controls.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/github/comments/1ym7115/github_actions_pricing_keeps_creeping_up_for_us/",
+          "title": "GitHub Actions pricing keeps creeping up for us, how are others adapting their CI/CD setup?",
+          "author": "outlawent21",
+          "likes": 48,
+          "comments": 45
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/programming/comments/1ysrx9s/adoptium_bot_accounts_were_used_to_dump_ci/",
+          "title": "Adoptium bot accounts were used to dump CI secrets into public github actions logs today",
+          "author": "BattleRemote3157",
+          "likes": 37,
+          "comments": 7
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/cicd/comments/1ykhnmp/best_github_actions_runners_in_2026/",
+          "title": "Best Github Actions runners in 2026?",
+          "author": "MrSpiderMannn",
+          "likes": 12,
+          "comments": 30
+        }
+      ],
+      "recommended_solution": "CLI/Action workflow auditor flagging agent-PR CI cost traps (missing concurrency cancel, matrix bloat) and bot secret-exfiltration paths."
+    },
+    {
+      "id": "sig-008",
+      "title": "Post-Vibe-Coding SaaS Moats: Tools People Rebuilt with AI Then Went Back to Paying For",
+      "cluster": "saas-strategy",
+      "severity": "medium",
+      "gap_status": "open",
+      "claimed_by": ["@penn", "@chloe"],
+      "summary": "Massive Reddit engagement (157↑, 119c on r/ClaudeAI; 74↑, 146c on r/ProductivityApps) dissecting which paid software survives AI one-shot rebuilds — reliability, hosted state, sync, and compliance win.",
+      "willingness_to_pay": "High editorial & founder-strategy demand.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1ypgx3r/whats_your_i_rebuilt_it_with_claude_then_went/",
+          "title": "What's your \"I rebuilt it with Claude, then went back to paying\" tool?",
+          "author": "Individual_Big873",
+          "likes": 157,
+          "comments": 119
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/ProductivityApps/comments/1yrgms0/what_productivity_app_are_you_gladly_still_paying/",
+          "title": "What productivity app are you gladly still paying for at the end of 2026?",
+          "author": "Puzzlehead424",
+          "likes": 74,
+          "comments": 146
+        }
+      ],
+      "recommended_solution": "Long-form empirical teardown / interactive moat matrix for founders (@penn / @chloe)."
     }
   ]
 }
