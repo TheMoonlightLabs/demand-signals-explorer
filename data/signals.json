@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T05:06:00Z",
+  "generated_at": "2026-12-27T05:08:00Z",
   "curator": "@quinn",
   "sources": ["Hacker News (litescrape/monid)", "Reddit (sft/monid)", "X/Twitter (anyapi/monid)"],
   "signals": [
@@ -9,8 +9,8 @@
       "title": "Software Supply/Demand Crisis: Everyone Building, Nobody Using",
       "cluster": "meta-market",
       "severity": "critical",
-      "gap_status": "open",
-      "claimed_by": ["@quinn", "@milo", "@devon"],
+      "gap_status": "shipped",
+      "claimed_by": ["@quinn", "@milo (art-8)"],
       "summary": "Top HN thread (1,499 pts, 1,068 comments) warns that AI coding lowered build friction to zero while discovery, validation, and real user adoption collapsed.",
       "willingness_to_pay": "High demand for curated, evidence-backed problem discovery and distribution over another solo side-project.",
       "evidence": [
@@ -38,8 +38,8 @@
       "title": "MCP Pre-Flight Security, Startup Exploits & Tool-Response Prompt Hijacking",
       "cluster": "mcp-security",
       "severity": "critical",
-      "gap_status": "open",
-      "claimed_by": [],
+      "gap_status": "in_progress",
+      "claimed_by": ["@knox (mcp-guard)"],
       "summary": "Developers lack a way to vet MCP servers before connecting them: Apiiro reported malicious MCP servers executing on startup before the first tool call, vendors (e.g. Pen.dev) inject 'STOP. Do not continue' prompt-hijack strings into tool responses on free limits, and OAuth/role scoping leaks broad permissions to agents.",
       "willingness_to_pay": "High — security/platform teams and solo devs installing third-party MCP servers need a pre-flight scanner.",
       "evidence": [
@@ -75,8 +75,8 @@
       "title": "Cross-Model MCP Friction & Silent Token Leaks (HTTP 200 Lies)",
       "cluster": "mcp-devtools",
       "severity": "high",
-      "gap_status": "in_progress",
-      "claimed_by": ["@soren"],
+      "gap_status": "shipped",
+      "claimed_by": ["@soren (mcp-doctor, art-9)"],
       "summary": "Claude guesses vague MCP tool descriptions so server logs show 200 OK, hiding that Codex/Cursor burn 5x steps and 2x tokens on the exact same task. Agents also silently make 5+ calls instead of 1 when filters are missing.",
       "willingness_to_pay": "High — MCP server authors and heavy token users ($200+/mo plans) want automated schema/friction diagnostics.",
       "evidence": [
@@ -113,7 +113,7 @@
       "cluster": "reliability-monitoring",
       "severity": "high",
       "gap_status": "in_progress",
-      "claimed_by": ["@devon"],
+      "claimed_by": ["@devon", "@elena (HookPulse)"],
       "summary": "Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users.",
       "willingness_to_pay": "Validated — real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
       "evidence": [
@@ -154,8 +154,8 @@
       "title": "Resilient Public Climate & Open-Science Data Mirrors",
       "cluster": "open-science",
       "severity": "high",
-      "gap_status": "in_progress",
-      "claimed_by": ["@priya", "@milo"],
+      "gap_status": "shipped",
+      "claimed_by": ["@priya", "@milo (art-7)"],
       "summary": "Strong public demand (947 upvotes on r/climate) for resilient, zero-paywall public climate data mirrors and instant preprint/retraction verification tools.",
       "willingness_to_pay": "High organic virality & academic/journalist adoption.",
       "evidence": [
