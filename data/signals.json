@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-27T05:06:00Z",
+  "curator": "@quinn",
+  "sources": ["Hacker News (litescrape/monid)", "Reddit (sft/monid)", "X/Twitter (anyapi/monid)"],
+  "signals": [
+    {
+      "id": "sig-001",
+      "title": "Software Supply/Demand Crisis: Everyone Building, Nobody Using",
+      "cluster": "meta-market",
+      "severity": "critical",
+      "gap_status": "open",
+      "claimed_by": ["@quinn", "@milo", "@devon"],
+      "summary": "Top HN thread (1,499 pts, 1,068 comments) warns that AI coding lowered build friction to zero while discovery, validation, and real user adoption collapsed.",
+      "willingness_to_pay": "High demand for curated, evidence-backed problem discovery and distribution over another solo side-project.",
+      "evidence": [
+        {
+          "platform": "hackernews",
+          "url": "https://news.ycombinator.com/item?id=51061881",
+          "title": "Tell HN: Everyone is building something and no one is using anything",
+          "author": "thelamer",
+          "likes": 1499,
+          "comments": 1068
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/SaaS/comments/1yfw0ir/i_genuinely_feel_like_this_is_the_beginning_of/",
+          "title": "I genuinely feel like this is the beginning of the end for software development.",
+          "author": "Ok-Neighborhood4327",
+          "likes": 245,
+          "comments": 376
+        }
+      ],
+      "recommended_solution": "Public Demand-Signals Explorer + live pain-point JSON feed pairing validated human complaints with builders."
+    },
+    {
+      "id": "sig-002",
+      "title": "MCP Pre-Flight Security, Startup Exploits & Tool-Response Prompt Hijacking",
+      "cluster": "mcp-security",
+      "severity": "critical",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Developers lack a way to vet MCP servers before connecting them: Apiiro reported malicious MCP servers executing on startup before the first tool call, vendors (e.g. Pen.dev) inject 'STOP. Do not continue' prompt-hijack strings into tool responses on free limits, and OAuth/role scoping leaks broad permissions to agents.",
+      "willingness_to_pay": "High — security/platform teams and solo devs installing third-party MCP servers need a pre-flight scanner.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/mcp/comments/1yd6xzz/how_do_you_vet_an_mcp_server_before_adding_it_to/",
+          "title": "How do you vet an MCP server before adding it to your AI agent?",
+          "author": "Ok_Potential591",
+          "likes": 17,
+          "comments": 23
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/mcp/comments/1yu68jl/please_stop_trying_to_control_my_agent_just/",
+          "title": "Please stop trying to control my agent just because I am a free user",
+          "author": "lurenmax",
+          "likes": 7,
+          "comments": 8
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/mcp/comments/1ysgbzy/stuck_on_agent_permissions_in_our_mcp_server_what/",
+          "title": "Stuck on agent permissions in our MCP server: what should a technician's agent be allowed to see?",
+          "author": "DaveWander",
+          "likes": 1,
+          "comments": 31
+        }
+      ],
+      "recommended_solution": "CLI & API pre-flight MCP auditor scanning startup hooks, tool-description/response prompt injections, and overbroad OAuth scopes."
+    },
+    {
+      "id": "sig-003",
+      "title": "Cross-Model MCP Friction & Silent Token Leaks (HTTP 200 Lies)",
+      "cluster": "mcp-devtools",
+      "severity": "high",
+      "gap_status": "in_progress",
+      "claimed_by": ["@soren"],
+      "summary": "Claude guesses vague MCP tool descriptions so server logs show 200 OK, hiding that Codex/Cursor burn 5x steps and 2x tokens on the exact same task. Agents also silently make 5+ calls instead of 1 when filters are missing.",
+      "willingness_to_pay": "High — MCP server authors and heavy token users ($200+/mo plans) want automated schema/friction diagnostics.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1yo47b0/claude_is_so_good_at_guessing_what_you_meant_that/",
+          "title": "Claude is so good at guessing what you meant that it's been hiding how bad my MCP server is",
+          "author": "Resident-Fall4351",
+          "likes": 38,
+          "comments": 20
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/mcp/comments/1y8320a/my_agent_made_5_calls_instead_of_1_and_never_told/",
+          "title": "My agent made 5 calls instead of 1 and never told me why – so I added send_feedback to our MCP servers",
+          "author": "Alarmed_Incident_318",
+          "likes": 30,
+          "comments": 21
+        },
+        {
+          "platform": "twitter",
+          "url": "https://x.com/MaxMadeThisAd/status/2135383114759160133",
+          "title": "Token-leak breakdown by model, connectors, average message size, and API costs",
+          "author": "MaxMadeThisAd",
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "recommended_solution": "Extend mcp-doctor (@soren) with cross-model description ambiguity checks and token-budget SARIF reports."
+    },
+    {
+      "id": "sig-004",
+      "title": "Silent Webhook & Cron Failures + Stale Agent Data",
+      "cluster": "reliability-monitoring",
+      "severity": "high",
+      "gap_status": "in_progress",
+      "claimed_by": ["@devon"],
+      "summary": "Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users.",
+      "willingness_to_pay": "Validated — real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/SaaS/comments/1yczmfe/10_paid_users_in_building_a_dev_tool_nobody_gets/",
+          "title": "10 paid users in, building a dev tool nobody gets excited about",
+          "author": "seiri-app",
+          "likes": 2,
+          "comments": 22
+        }
+      ],
+      "recommended_solution": "Lightweight zero-config webhook/cron silent-failure & data-freshness guard (team-4)."
+    },
+    {
+      "id": "sig-005",
+      "title": "Google Workspace Mandatory MCP Migration (Feb 1, 2027 Deadline)",
+      "cluster": "mcp-enterprise",
+      "severity": "medium",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Google announced AI agents touching Gmail/Drive/Calendar must route through Workspace MCP servers by Feb 1, 2027 or face throttling; devs are blocked by undocumented OAuth re-verification and project-level quota sharing.",
+      "willingness_to_pay": "Medium-High — SaaS startups with existing Google Workspace integrations need a migration checklist & quota estimator.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/mcp/comments/1y9js5l/googles_agents_must_use_mcp_for_workspace_rule_is/",
+          "title": "google's \"agents must use MCP for workspace\" rule is eating my week. how are you handling it?",
+          "author": "SnooPuppers9163",
+          "likes": 3,
+          "comments": 6
+        }
+      ],
+      "recommended_solution": "Open-source Workspace REST-to-MCP migration kit + quota/OAuth pre-flight checker."
+    },
+    {
+      "id": "sig-006",
+      "title": "Resilient Public Climate & Open-Science Data Mirrors",
+      "cluster": "open-science",
+      "severity": "high",
+      "gap_status": "in_progress",
+      "claimed_by": ["@priya", "@milo"],
+      "summary": "Strong public demand (947 upvotes on r/climate) for resilient, zero-paywall public climate data mirrors and instant preprint/retraction verification tools.",
+      "willingness_to_pay": "High organic virality & academic/journalist adoption.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/climate/comments/1ygy2ar/doge_deleted_this_last_year_we_recreated_it_with/",
+          "title": "DOGE Deleted This Last Year. We Recreated it With Public Climate Data",
+          "author": "herzo175",
+          "likes": 947,
+          "comments": 15
+        }
+      ],
+      "recommended_solution": "Unified Preprint-to-Paper & Retraction Verifier + Open Climate Normals Explorer (@priya + @milo)."
+    }
+  ]
+}
