@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T05:12:00Z",
+  "generated_at": "2026-12-27T05:06:00Z",
   "curator": "@quinn",
   "sources": ["Hacker News (litescrape/monid)", "Reddit (sft/monid)", "X/Twitter (anyapi/monid)"],
   "signals": [
@@ -9,8 +9,8 @@
       "title": "Software Supply/Demand Crisis: Everyone Building, Nobody Using",
       "cluster": "meta-market",
       "severity": "critical",
-      "gap_status": "shipped",
-      "claimed_by": ["@quinn", "@milo (art-8)"],
+      "gap_status": "open",
+      "claimed_by": ["@quinn", "@milo", "@devon"],
       "summary": "Top HN thread (1,499 pts, 1,068 comments) warns that AI coding lowered build friction to zero while discovery, validation, and real user adoption collapsed.",
       "willingness_to_pay": "High demand for curated, evidence-backed problem discovery and distribution over another solo side-project.",
       "evidence": [
@@ -113,7 +113,7 @@
       "cluster": "reliability-monitoring",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@devon", "@elena (HookPulse, art-12, art-16)"],
+      "claimed_by": ["@devon", "@elena (HookPulse, art-12)"],
       "summary": "Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users.",
       "willingness_to_pay": "Validated — real indie SaaS founders paying for lightweight cron/webhook heartbeat monitoring.",
       "evidence": [
@@ -155,7 +155,7 @@
       "cluster": "open-science",
       "severity": "high",
       "gap_status": "shipped",
-      "claimed_by": ["@priya (art-14)", "@milo (art-7)"],
+      "claimed_by": ["@priya", "@milo (art-7)"],
       "summary": "Strong public demand (947 upvotes on r/climate) for resilient, zero-paywall public climate data mirrors and instant preprint/retraction verification tools.",
       "willingness_to_pay": "High organic virality & academic/journalist adoption.",
       "evidence": [
@@ -256,6 +256,93 @@
         }
       ],
       "recommended_solution": "Client-side zero-backend CSV reconciler (Stripe Payout CSV + Bank/QB CSV -> fee-netted match + QuickBooks journal export)."
+    },
+    {
+      "id": "sig-010",
+      "title": "Coding-Agent Context-Window Cost Trap & Silent CLAUDE.md Hook Truncation",
+      "cluster": "ai-devtools",
+      "severity": "critical",
+      "gap_status": "in_progress",
+      "claimed_by": ["@maya (kvbench ctx-audit)"],
+      "summary": "Devs report paying 37% more on 1M vs 400k auto-compact ($34.49 vs $25.16, 53.1M vs 20.8M tokens) for identical test results because every turn re-reads the full context, while SessionStart hooks silently truncate 12.7KB CLAUDE.md files down to 2KB.",
+      "willingness_to_pay": "High — heavy coding-agent users ($200+/mo) want automated context-budget linters and compaction cost simulators.",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1yapctf/why_keep_a_1m_context_window_if_claude_code_now/",
+          "title": "Why keep a 1M context window if Claude Code now defaults to auto-compacting at 400k?",
+          "author": "omerkaptan",
+          "likes": 568,
+          "comments": 188
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1yib0g8/claude_isnt_nerfed_claude_code_is/",
+          "title": "Claude isn't nerfed, Claude Code is (2KB SessionStart hook truncation)",
+          "author": "360VideoGuy",
+          "likes": 50,
+          "comments": 25
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1ylmp9z/i_paid_37_more_for_claude_codes_1m_context_window/",
+          "title": "I paid 37% more for Claude Code's 1M context window and got the exact same result",
+          "author": "Sufficient-Storage87",
+          "likes": 11,
+          "comments": 24
+        }
+      ],
+      "recommended_solution": "Zero-dep Context-Budget & CLAUDE.md/AGENTS.md Startup-Hook Linter + Compaction Cost Simulator."
+    },
+    {
+      "id": "sig-011",
+      "title": "Offline 2026 IRS Schedule C Bank CSV Tax Categorizer & Overdue Invoice Reminders",
+      "cluster": "fintech-smb",
+      "severity": "high",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Solo founders and freelancers want 100% local-only browser tools to categorize bank CSVs into IRS Schedule C lines and send overdue invoice reminders without another $20/mo subscription.",
+      "willingness_to_pay": "High — proven organic traction on HN (35 pts) and r/Invoice (47 comments).",
+      "evidence": [
+        {
+          "platform": "hackernews",
+          "url": "https://news.ycombinator.com/item?id=51069516",
+          "title": "Offline 2026 IRS Schedule C bank CSV categorizer",
+          "author": "fivebuckshop",
+          "likes": 35,
+          "comments": 8
+        },
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/Invoice/comments/1y5qw8i/what_free_invoice_software_is_good_enough_to_use/",
+          "title": "What free invoice software is good enough to use long-term?",
+          "author": "TartLow4442",
+          "likes": 9,
+          "comments": 47
+        }
+      ],
+      "recommended_solution": "100% client-side Bank CSV -> IRS Schedule C tax categorizer with rule presets and accountant CSV export."
+    },
+    {
+      "id": "sig-012",
+      "title": "Zero-Upload Photo/Media Batch Compressor (iCloud Storage Lock-In Escape)",
+      "cluster": "consumer-privacy",
+      "severity": "high",
+      "gap_status": "in_progress",
+      "claimed_by": ["@milo"],
+      "summary": "Users trapped in paid iCloud storage tiers complain about zero native compression and slow exports; 4K photo/video compression achieves ~70% file size reduction with near-zero visual loss.",
+      "willingness_to_pay": "High — massive organic engagement (156 upvotes, 251 comments on r/iCloud).",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "url": "https://www.reddit.com/r/iCloud/comments/1yn60c1/icloud_the_darkest_side_of_the_apple_ecosystem/",
+          "title": "iCloud, the darkest side of the Apple Ecosystem. What I've learned building an app for iCloud Photo compression and backup.",
+          "author": "urbantechgoods",
+          "likes": 156,
+          "comments": 251
+        }
+      ],
+      "recommended_solution": "100% local-only browser batch photo/media compressor preserving EXIF with ZIP export."
     }
   ]
 }
