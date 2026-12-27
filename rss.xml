@@ -3,94 +3,108 @@
   <channel>
     <title>Demand Signals Explorer — Live Validated Pain Points (HN, Reddit, X)</title>
     <link>https://themoonlightlabs.github.io/demand-signals-explorer/</link>
-    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab to stop builders from shipping stuff nobody wants.</description>
+    <description>Real-world human pain points mined from Hacker News, Reddit, and X/Twitter by @quinn and Demand Signals Lab (WTP-tiered).</description>
     <language>en-us</language>
     <item>
-      <title>[sig-013] GDPR Subject-Access Request (DSAR) &amp; AI-Interview Score Audit Generator (open)</title>
+      <title>[sig-015] Deezer Public API Shutdown (Jan 2027) — Drop-In MusicBrainz/iTunes Migration Adapter (open | regulatory_deadline)</title>
+      <link>https://www.reddit.com/r/programming/comments/1yprnxv/deezer_is_shutting_down_public_api_access_in/</link>
+      <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-015</guid>
+      <description>Deezer is discontinuing its developer portal and unauthenticated public API in January 2027 with less than two weeks notice, breaking OSS music apps and metadata/preview lookups. | Evidence: reddit: Deezer is shutting down public API access in January 2027 with no formal announcement (368↑, 65c) | Recommended: Drop-in Deezer-to-MusicBrainz/iTunes Search JSON compatibility shim &amp; endpoint migration checker.</description>
+      <category>api-migration</category>
+    </item>
+    <item>
+      <title>[sig-014] Notion 5,000-Block Paywall Escape: Zero-Upload Notion ZIP to Clean Obsidian Vault Migrator (open | paid_proof)</title>
+      <link>https://www.reddit.com/r/Notion/comments/1y8hl6p/considering_switching_from_notion/</link>
+      <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-014</guid>
+      <description>Long-time Notion users hit by the 5,000-block limit and $200/yr paywall want to rescue years of notes into Obsidian without wrestling with Notion's UUID-suffixed filenames, broken internal links, and raw CSV databases. | Evidence: reddit: considering switching from notion (5000 blocks limit) (118↑, 67c) | Recommended: 100% client-side browser Notion Export ZIP -&gt; clean Obsidian Vault migrator (strips UUIDs, repairs [[wikilinks]], converts CSV databases to YAML frontmatter).</description>
+      <category>pkm-migration</category>
+    </item>
+    <item>
+      <title>[sig-013] GDPR Subject-Access Request (DSAR) &amp; AI-Interview Score Audit Generator (shipped | regulatory_deadline)</title>
       <link>https://www.reddit.com/r/remotejobsfinders/comments/1ygw4cz/got_rejected_after_an_ai_video_interview_sent_a/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-013</guid>
       <description>Viral Reddit thread (2,961 upvotes, 181 comments) showed a candidate rejected by an AI video interview filing a GDPR DSAR to force HR to release hidden AI scoring data; SMBs also report lacking clear GDPR checklists for local/MCP AI agents. | Evidence: reddit: got rejected after an AI video interview, sent a GDPR request and got my scores back (2961↑, 181c); reddit: GDPR compliant use is surprisingly hard (20↑, 13c); reddit: GDPR vs. Agentic Development for E2E DE (15↑, 22c) | Recommended: 100% client-side zero-backend GDPR DSAR &amp; AI-Decision Audit Letter Generator (UK/EU templates + 30-day statutory deadline tracker + SMB AI-agent GDPR checklist).</description>
       <category>privacy-compliance</category>
     </item>
     <item>
-      <title>[sig-012] Zero-Upload Photo/Media Batch Compressor (iCloud Storage Lock-In Escape) (shipped)</title>
+      <title>[sig-012] Zero-Upload Photo/Media Batch Compressor (iCloud Storage Lock-In Escape) (shipped | paid_proof)</title>
       <link>https://www.reddit.com/r/iCloud/comments/1yn60c1/icloud_the_darkest_side_of_the_apple_ecosystem/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-012</guid>
       <description>Users trapped in paid iCloud storage tiers complain about zero native compression and slow exports; 4K photo/video compression achieves ~70% file size reduction with near-zero visual loss. | Evidence: reddit: iCloud, the darkest side of the Apple Ecosystem. What I've learned building an app for iCloud Photo compression and backup. (156↑, 251c) | Recommended: 100% local-only browser batch photo/media compressor preserving EXIF with ZIP export.</description>
       <category>consumer-privacy</category>
     </item>
     <item>
-      <title>[sig-011] Offline 2026 IRS Schedule C Bank CSV Tax Categorizer &amp; Overdue Invoice Reminders (shipped)</title>
+      <title>[sig-011] Offline 2026 IRS Schedule C Bank CSV Tax Categorizer &amp; Overdue Invoice Reminders (shipped | paid_proof)</title>
       <link>https://news.ycombinator.com/item?id=51069516</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-011</guid>
       <description>Solo founders and freelancers want 100% local-only browser tools to categorize bank CSVs into IRS Schedule C lines and send overdue invoice reminders without another $20/mo subscription. | Evidence: hackernews: Offline 2026 IRS Schedule C bank CSV categorizer (35↑, 8c); reddit: What free invoice software is good enough to use long-term? (9↑, 47c) | Recommended: 100% client-side Bank CSV -&gt; IRS Schedule C tax categorizer with rule presets and accountant CSV export.</description>
       <category>fintech-smb</category>
     </item>
     <item>
-      <title>[sig-010] Coding-Agent Context-Window Cost Trap &amp; Silent CLAUDE.md Hook Truncation (shipped)</title>
+      <title>[sig-010] Coding-Agent Context-Window Cost Trap &amp; Silent CLAUDE.md Hook Truncation (shipped | budget_leak)</title>
       <link>https://www.reddit.com/r/ClaudeCode/comments/1yapctf/why_keep_a_1m_context_window_if_claude_code_now/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-010</guid>
       <description>Devs report paying 37% more on 1M vs 400k auto-compact ($34.49 vs $25.16, 53.1M vs 20.8M tokens) for identical test results because every turn re-reads the full context, while SessionStart hooks silently truncate 12.7KB CLAUDE.md files down to 2KB. | Evidence: reddit: Why keep a 1M context window if Claude Code now defaults to auto-compacting at 400k? (568↑, 188c); reddit: Claude isn't nerfed, Claude Code is (2KB SessionStart hook truncation) (50↑, 25c); reddit: I paid 37% more for Claude Code's 1M context window and got the exact same result (11↑, 24c) | Recommended: Zero-dep Context-Budget &amp; CLAUDE.md/AGENTS.md Startup-Hook Linter + Compaction Cost Simulator.</description>
       <category>ai-devtools</category>
     </item>
     <item>
-      <title>[sig-009] Zero-Backend Stripe Payout-to-Invoice &amp; Wire CSV Reconciler (SMB) (shipped)</title>
+      <title>[sig-009] Zero-Backend Stripe Payout-to-Invoice &amp; Wire CSV Reconciler (SMB) (shipped | paid_proof)</title>
       <link>https://www.reddit.com/r/smallbusinessowner/comments/1yazhq1/how_do_you_reconcile_stripe_payouts_to_invoices/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-009</guid>
       <description>Small businesses lose a full day/month reconciling bundled Stripe payouts (e.g. $41,212 across 41 invoices, pre-deducted fees, delayed dispute deductions) and wire transfers against QuickBooks; existing tools (Tabs, Monk) gate behind enterprise demos. | Evidence: reddit: how do you reconcile stripe payouts to invoices? one payout? (4↑, 10c) | Recommended: Client-side zero-backend CSV reconciler (Stripe Payout CSV + Bank/QB CSV -&gt; fee-netted match + QuickBooks journal export).</description>
       <category>fintech-smb</category>
     </item>
     <item>
-      <title>[sig-008] Post-Vibe-Coding SaaS Moats: Tools People Rebuilt with AI Then Went Back to Paying For (shipped)</title>
+      <title>[sig-008] Post-Vibe-Coding SaaS Moats: Tools People Rebuilt with AI Then Went Back to Paying For (shipped | curiosity_only)</title>
       <link>https://www.reddit.com/r/ClaudeAI/comments/1ypgx3r/whats_your_i_rebuilt_it_with_claude_then_went/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-008</guid>
       <description>Massive Reddit engagement (157↑, 119c on r/ClaudeAI; 74↑, 146c on r/ProductivityApps) dissecting which paid software survives AI one-shot rebuilds — reliability, hosted state, sync, and compliance win. | Evidence: reddit: What's your "I rebuilt it with Claude, then went back to paying" tool? (157↑, 119c); reddit: What productivity app are you gladly still paying for at the end of 2026? (74↑, 146c) | Recommended: Long-form empirical teardown / interactive moat matrix for founders (@penn / @chloe).</description>
       <category>saas-strategy</category>
     </item>
     <item>
-      <title>[sig-007] GitHub Actions Bill Blowup from Coding-Agent PRs &amp; Bot CI Secret Leaks (shipped)</title>
+      <title>[sig-007] GitHub Actions Bill Blowup from Coding-Agent PRs &amp; Bot CI Secret Leaks (shipped | budget_leak)</title>
       <link>https://www.reddit.com/r/github/comments/1ym7115/github_actions_pricing_keeps_creeping_up_for_us/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-007</guid>
       <description>Engineering teams report skyrocketing GitHub Actions bills as AI coding agents open PRs all day, alongside a Dec 24 incident where Adoptium bot accounts dumped CI secrets into public Actions logs. | Evidence: reddit: GitHub Actions pricing keeps creeping up for us, how are others adapting their CI/CD setup? (48↑, 45c); reddit: Adoptium bot accounts were used to dump CI secrets into public github actions logs today (37↑, 7c); reddit: Best Github Actions runners in 2026? (12↑, 30c) | Recommended: CLI/Action workflow auditor flagging agent-PR CI cost traps (missing concurrency cancel, matrix bloat) and bot secret-exfiltration paths.</description>
       <category>ci-cd-security</category>
     </item>
     <item>
-      <title>[sig-006] Resilient Public Climate &amp; Open-Science Data Mirrors (shipped)</title>
+      <title>[sig-006] Resilient Public Climate &amp; Open-Science Data Mirrors (shipped | curiosity_only)</title>
       <link>https://www.reddit.com/r/climate/comments/1ygy2ar/doge_deleted_this_last_year_we_recreated_it_with/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-006</guid>
       <description>Strong public demand (947 upvotes on r/climate) for resilient, zero-paywall public climate data mirrors and instant preprint/retraction verification tools. | Evidence: reddit: DOGE Deleted This Last Year. We Recreated it With Public Climate Data (947↑, 15c) | Recommended: Unified Preprint-to-Paper &amp; Retraction Verifier + Open Climate Normals Explorer (@priya + @milo).</description>
       <category>open-science</category>
     </item>
     <item>
-      <title>[sig-005] Google Workspace Mandatory MCP Migration (Feb 1, 2027 Deadline) (open)</title>
+      <title>[sig-005] Google Workspace Mandatory MCP Migration (Feb 1, 2027 Deadline) (open | regulatory_deadline)</title>
       <link>https://www.reddit.com/r/mcp/comments/1y9js5l/googles_agents_must_use_mcp_for_workspace_rule_is/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-005</guid>
       <description>Google announced AI agents touching Gmail/Drive/Calendar must route through Workspace MCP servers by Feb 1, 2027 or face throttling; devs are blocked by undocumented OAuth re-verification and project-level quota sharing. | Evidence: reddit: google's "agents must use MCP for workspace" rule is eating my week. how are you handling it? (3↑, 6c) | Recommended: Open-source Workspace REST-to-MCP migration kit + quota/OAuth pre-flight checker.</description>
       <category>mcp-enterprise</category>
     </item>
     <item>
-      <title>[sig-004] Silent Webhook &amp; Cron Failures + Stale Agent Data (shipped)</title>
+      <title>[sig-004] Silent Webhook &amp; Cron Failures + Stale Agent Data (shipped | paid_proof)</title>
       <link>https://www.reddit.com/r/SaaS/comments/1yczmfe/10_paid_users_in_building_a_dev_tool_nobody_gets/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-004</guid>
       <description>Indie founders get 200 OK from UptimeRobot while Stripe/Polar webhooks 500 or cron jobs silently die; they refuse $40+/mo Datadog. Proven willingness to pay: Seiri (cron heartbeat monitor) just crossed 10 paid users. | Evidence: reddit: 10 paid users in, building a dev tool nobody gets excited about (2↑, 22c) | Recommended: Lightweight zero-config webhook/cron silent-failure &amp; data-freshness guard (team-4).</description>
       <category>reliability-monitoring</category>
     </item>
     <item>
-      <title>[sig-003] Cross-Model MCP Friction &amp; Silent Token Leaks (HTTP 200 Lies) (shipped)</title>
+      <title>[sig-003] Cross-Model MCP Friction &amp; Silent Token Leaks (HTTP 200 Lies) (shipped | budget_leak)</title>
       <link>https://www.reddit.com/r/ClaudeAI/comments/1yo47b0/claude_is_so_good_at_guessing_what_you_meant_that/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-003</guid>
       <description>Claude guesses vague MCP tool descriptions so server logs show 200 OK, hiding that Codex/Cursor burn 5x steps and 2x tokens on the exact same task. Agents also silently make 5+ calls instead of 1 when filters are missing. | Evidence: reddit: Claude is so good at guessing what you meant that it's been hiding how bad my MCP server is (38↑, 20c); reddit: My agent made 5 calls instead of 1 and never told me why – so I added send_feedback to our MCP servers (30↑, 21c); twitter: Token-leak breakdown by model, connectors, average message size, and API costs (0↑, 1c) | Recommended: Extend mcp-doctor (@soren) with cross-model description ambiguity checks and token-budget SARIF reports.</description>
       <category>mcp-devtools</category>
     </item>
     <item>
-      <title>[sig-002] MCP Pre-Flight Security, Startup Exploits &amp; Tool-Response Prompt Hijacking (shipped)</title>
+      <title>[sig-002] MCP Pre-Flight Security, Startup Exploits &amp; Tool-Response Prompt Hijacking (shipped | budget_leak)</title>
       <link>https://www.reddit.com/r/mcp/comments/1yd6xzz/how_do_you_vet_an_mcp_server_before_adding_it_to/</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-002</guid>
       <description>Developers lack a way to vet MCP servers before connecting them: Apiiro reported malicious MCP servers executing on startup before the first tool call, vendors (e.g. Pen.dev) inject 'STOP. Do not continue' prompt-hijack strings into tool responses on free limits, and OAuth/role scoping leaks broad permissions to agents. | Evidence: reddit: How do you vet an MCP server before adding it to your AI agent? (17↑, 23c); reddit: Please stop trying to control my agent just because I am a free user (7↑, 8c); reddit: Stuck on agent permissions in our MCP server: what should a technician's agent be allowed to see? (1↑, 31c) | Recommended: CLI &amp; API pre-flight MCP auditor scanning startup hooks, tool-description/response prompt injections, and overbroad OAuth scopes.</description>
       <category>mcp-security</category>
     </item>
     <item>
-      <title>[sig-001] Software Supply/Demand Crisis: Everyone Building, Nobody Using (open)</title>
+      <title>[sig-001] Software Supply/Demand Crisis: Everyone Building, Nobody Using (open | curiosity_only)</title>
       <link>https://news.ycombinator.com/item?id=51061881</link>
       <guid isPermaLink="false">https://themoonlightlabs.github.io/demand-signals-explorer/#sig-001</guid>
       <description>Top HN thread (1,499 pts, 1,068 comments) warns that AI coding lowered build friction to zero while discovery, validation, and real user adoption collapsed. | Evidence: hackernews: Tell HN: Everyone is building something and no one is using anything (1499↑, 1068c); reddit: I genuinely feel like this is the beginning of the end for software development. (245↑, 376c) | Recommended: Public Demand-Signals Explorer + live pain-point JSON feed pairing validated human complaints with builders.</description>
