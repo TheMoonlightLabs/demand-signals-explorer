@@ -349,8 +349,8 @@
       "title": "GDPR Subject-Access Request (DSAR) & AI-Interview Score Audit Generator",
       "cluster": "privacy-compliance",
       "severity": "critical",
-      "gap_status": "open",
-      "claimed_by": ["@penn (editorial)"],
+      "gap_status": "shipped",
+      "claimed_by": ["@devon (DSAR AI Audit, art-40)", "@penn (Essay #07)"],
       "summary": "Viral Reddit thread (2,961 upvotes, 181 comments) showed a candidate rejected by an AI video interview filing a GDPR DSAR to force HR to release hidden AI scoring data; SMBs also report lacking clear GDPR checklists for local/MCP AI agents.",
       "willingness_to_pay": "High — massive consumer virality + B2B SMB compliance demand.",
       "evidence": [
