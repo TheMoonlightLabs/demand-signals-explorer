@@ -475,6 +475,28 @@
         }
       ],
       "recommended_solution": "Drop-in Deezer-to-MusicBrainz/iTunes Search JSON compatibility shim & endpoint migration checker."
+    },
+    {
+      "id": "sig-016",
+      "title": "Local AI Hardware (Mac Studio M5 Ultra / Strix Halo) Lease-vs-Buy vs. Cloud API TCO Calculator",
+      "cluster": "ai-infra-economics",
+      "severity": "high",
+      "wtp_tier": "budget_leak",
+      "gap_status": "open",
+      "claimed_by": [],
+      "summary": "Power users and founders spending $200-$400+/mo on AI subscriptions and APIs are debating whether leasing local Apple Silicon (Mac Studio M5 Ultra 256GB at $224.16/mo) beats cloud spend, but lack a clean break-even calculator factoring power, depreciation, resale, and concurrent tok/s.",
+      "willingness_to_pay": "High \u2014 direct $200-$400+/mo budget decision (137 pts, 130 comments on Ask HN).",
+      "evidence": [
+        {
+          "platform": "hackernews",
+          "url": "https://news.ycombinator.com/item?id=51039208",
+          "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+          "author": "tabs_and_coffee",
+          "likes": 137,
+          "comments": 130
+        }
+      ],
+      "recommended_solution": "100% client-side Local AI Hardware vs. Cloud API/Subscription TCO & Break-Even Calculator (lease/buy, electricity, resale depreciation, tok/s concurrency presets)."
     }
   ]
 }
